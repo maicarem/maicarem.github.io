@@ -197,32 +197,19 @@
       "name": "Programming Languages",
       "level": "",
       "icon": "",
-      "keywords": [
-        "Julia",
-        "Python"
-      ]
+      "keywords": ["Julia", "Python"]
     },
     {
       "name": "Tools",
       "level": "",
       "icon": "",
-      "keywords": [
-        "SQL",
-        "Matplotlib",
-        "Pandas",
-        "LATEX"
-      ]
+      "keywords": ["SQL", "Matplotlib", "Pandas", "LATEX"]
     },
     {
       "name": "Mathematical Programming Tools",
       "level": "",
       "icon": "",
-      "keywords": [
-        "JumP",
-        "Gurobi",
-        "CPLEX",
-        "AMPL"
-      ]
+      "keywords": ["JumP", "Gurobi", "CPLEX", "AMPL"]
     }
   ],
   "languages": [
@@ -247,6 +234,5 @@
     }
   ],
   "references": [],
-  "projects": [
-  ]
+  "projects": []
 }

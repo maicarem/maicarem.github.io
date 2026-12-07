@@ -1,6 +1,6 @@
 ---
 layout: book-review
-title: 	Voices from Chernobyl The Oral History of a Nuclear Disaster
+title: Voices from Chernobyl The Oral History of a Nuclear Disaster
 author: Alexievich Svetlana
 cover: https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1316637138i/357486.jpg
 started: 2025

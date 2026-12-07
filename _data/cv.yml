@@ -11,22 +11,22 @@
   contents:
     - title: PhD Student of Operations Research, ISE
       institution: University of Florida
-      year: 2027 (Expected) 
+      year: 2027 (Expected)
       description:
-        - Research Focus: Interdiction Game, Bilevel Optimization, Integer Programming. 
+        - Research Focus: Interdiction Game, Bilevel Optimization, Integer Programming.
         - Related Coursework: Smart Grids For Sustainable Energy, Mathematical Programming, Machine Learning, Stochastic Process, Stochastic Optimization, High-Dimensional Data Analytics, Algorithms
     - title: Master of Computer Science
-      institution: Paris Sciences et Lettres University 
-      year: 2023 
+      institution: Paris Sciences et Lettres University
+      year: 2023
       description:
         - Thesis: Ring Star Problem under the failure of two hubs.
-        - Received combined fully-funded "PSL Fellowship" and "Excellence Scholarship" by French Embassy. 
+        - Received combined fully-funded "PSL Fellowship" and "Excellence Scholarship" by French Embassy.
     - title: Bachelor of Industrial and Systems Engineering
       institution: Vietnam National University, Ho Chi Minh city, Vietnam
       year: 2022
       description:
-        - Valedictorian (Class of 2022) (1/100), fully-funded scholarship, Ranked first in National Entrance Examination. 
-        - Received Vietnam Outstanding Female Student in Science and Technology (only 20 female students nationwide selected, featured in press). 
+        - Valedictorian (Class of 2022) (1/100), fully-funded scholarship, Ranked first in National Entrance Examination.
+        - Received Vietnam Outstanding Female Student in Science and Technology (only 20 female students nationwide selected, featured in press).
 
 - title: Experience
   type: time_table
@@ -35,19 +35,19 @@
       institution: University of Florida
       year: 2023 - Present
       description:
-        - Advisor: Dr. Jorge. A. Sefair 
-        - title: Research topic 1 - Service Agent Transport Problem. 
+        - Advisor: Dr. Jorge. A. Sefair
+        - title: Research topic 1 - Service Agent Transport Problem.
           contents:
             - Formulated a flow-based model for scheduling with multiple transport and service agents.
             - Introduced branch-and-cut approach with critical path cuts.
             - Proposed acceleration techniques (dynamic programming, greedy algorithm) to transform an approximate solution into a feasible one.
             - Achieved 40% performance improvement and 60% time reduction over state-of-the-art.
-        - title: Research topic 2 - Generalized Network Interdiction Min-Cost Flow Problem. 
+        - title: Research topic 2 - Generalized Network Interdiction Min-Cost Flow Problem.
           contents:
             - Utilized the k-shortest path to predict the interdictor's behavior on solving interdiction.
     - title: Research Intern
-      institution: Paris-Dauphine, PSL 
-      year: 2023 
+      institution: Paris-Dauphine, PSL
+      year: 2023
       description:
         - Advisor: Dr. André Rossi & Dr. Sonia Toubaline
         - Research topic: Branch-and-Benders-Cut on network optimization subject to uncertainty.
@@ -55,7 +55,7 @@
         - Devised and implemented accelerating techniques for the Branch-and-Benders-Cut approach, resulting in a faster convergence rate by 17%.
     - title: Reasearch Assistant
       institution: Vietnam National University
-      year: 2020 - 2022 
+      year: 2020 - 2022
       description:
         - Advisor: Dr. Hop Nguyen Van
         - Research topic: Metaheuristics for supply chain problems (assembly line balancing, port scheduling problem, job shop scheduling).
@@ -65,13 +65,13 @@
       year: 2022
       description:
         - Optimized SQL queries and visualized metrics using Apache Superset, enhancing data operations by 25%.
-        - Analyzed sales data with Python and SQL, reducing excess sporting goods inventory costs by 15%. 
+        - Analyzed sales data with Python and SQL, reducing excess sporting goods inventory costs by 15%.
     - title: Engineering Intern
-      institution: Intel 
-      year: 2020 - 2021 
+      institution: Intel
+      year: 2020 - 2021
       description:
-        - Implemented VBA automation to manage inventory records, increasing accuracy and efficiency. 
-        - Developed a PowerApps application to streamline headcount reporting at the factory. 
+        - Implemented VBA automation to manage inventory records, increasing accuracy and efficiency.
+        - Developed a PowerApps application to streamline headcount reporting at the factory.
 
 - title: Open Source Projects
   type: time_table
@@ -85,11 +85,11 @@
   contents:
     - year: 2022
       items:
-        - Valedictorian (Class of 2022) (1/100), fully-funded scholarship, Ranked first in National Entrance Examination 
-        - Vietnam Outstanding Female Student in Science and Technology 
+        - Valedictorian (Class of 2022) (1/100), fully-funded scholarship, Ranked first in National Entrance Examination
+        - Vietnam Outstanding Female Student in Science and Technology
     - year: 2023
       items:
-        - Combined fully-funded "PSL Fellowship" and "Excellence Scholarship" by French Embassy 
+        - Combined fully-funded "PSL Fellowship" and "Excellence Scholarship" by French Embassy
 
 - title: Academic Interests
   type: nested_list
@@ -97,7 +97,7 @@
     - title: Research Focus
       items:
         - Interdiction Game
-        - Bilevel Optimization 
+        - Bilevel Optimization
         - Integer Programming
 
 - title: Other Interests
