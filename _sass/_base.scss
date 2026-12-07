@@ -198,7 +198,7 @@ ul.task-list input[type="checkbox"] {
   .more-info {
     margin-bottom: 5px;
     margin-top: 5px;
-    font-family: monospace;
+    font-size: 0.95rem;
 
     p {
       display: inline-block;
@@ -1435,4 +1435,169 @@ figure.cover {
     width: 100%;
     margin-right: 0;
   }
+}
+
+/*******************************************************************************
+ * Minimal theme: Libre Baskerville body + Baskervville headings, white background, black/grey only
+ ******************************************************************************/
+
+$minimal-serif: "Libre Baskerville", Georgia, "Times New Roman", serif; // body: built for screens
+$minimal-display: "Baskervville", "Libre Baskerville", Georgia, serif; // headings & name
+
+html,
+body {
+  background-color: #ffffff;
+}
+
+body,
+.navbar,
+.btn,
+input,
+textarea,
+select,
+.tooltip,
+.popover,
+.dropdown-menu {
+  font-family: $minimal-serif;
+}
+
+body {
+  font-size: 1rem;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.post-title,
+.navbar-brand {
+  font-family: $minimal-display;
+  font-weight: 400 !important;
+  letter-spacing: -0.01em;
+}
+
+strong,
+b {
+  font-weight: 700;
+}
+
+// Links: text colour with a quiet underline
+a,
+table.table a {
+  text-decoration: underline;
+  text-decoration-color: rgba(0, 0, 0, 0.25);
+  text-underline-offset: 3px;
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+// Navbar: no shadow, no bold, grey links
+.navbar {
+  opacity: 1;
+  a,
+  a:hover {
+    text-decoration: none;
+  }
+}
+
+.navbar.navbar-light .navbar-nav .nav-item .nav-link {
+  color: var(--global-text-color-light);
+}
+
+.navbar.navbar-light .navbar-nav .nav-item.active > .nav-link {
+  font-weight: 400;
+  color: var(--global-text-color);
+}
+
+// Footer: white, thin top rule
+footer.fixed-bottom,
+footer.sticky-bottom {
+  border-top: 1px solid var(--global-divider-color);
+}
+
+// Publications: minimal list
+.publications {
+  h2.bibliography {
+    color: var(--global-text-color-light);
+    border-top: 0;
+    border-bottom: 0;
+    text-decoration: none;
+    text-align: left;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    padding-top: 0;
+    margin: 2.5rem 0 0.75rem;
+
+    &::after,
+    &::before {
+      display: none;
+    }
+  }
+
+  ol.bibliography li {
+    margin-bottom: 1.75rem;
+
+    .title {
+      font-weight: 400;
+    }
+
+    .author em {
+      font-style: normal;
+      font-weight: 700;
+      border-bottom: 0;
+      text-decoration: none;
+    }
+
+    .links {
+      margin-top: 0.25rem;
+
+      a.btn {
+        border: 0;
+        padding: 0;
+        margin: 0 1rem 0 0;
+        font-size: 0.85rem;
+        text-transform: lowercase;
+        color: var(--global-text-color-light) !important;
+        background: none;
+        box-shadow: none;
+        text-decoration: underline;
+        text-decoration-color: rgba(0, 0, 0, 0.2);
+
+        &:hover {
+          color: var(--global-text-color) !important;
+        }
+      }
+    }
+  }
+}
+
+// About page: job-market callout
+.job-callout {
+  display: flow-root;
+  background: #f5f3ee;
+  border-left: 3px solid #1a1a1a;
+  padding: 0.9rem 1.1rem;
+  margin: 1.25rem 0;
+  border-radius: 0 4px 4px 0;
+}
+
+.job-dot {
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background: #2e9e5b;
+  vertical-align: 0.1em;
+}
+
+// Breathing room between text and the profile photo
+.profile.float-right {
+  margin-left: 1.5rem;
 }
