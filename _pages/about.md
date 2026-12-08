@@ -57,7 +57,6 @@ Prior to that, I completed my Bachelor of Industrial and Systems Engineering at 
 **Personal:**
 
 - My blog (in Vietnamese): <a href='https://nammijiko.wordpress.com/'>WordPress</a> · <a href='https://substack.com/@maianhtruong'>Substack</a>
-- <a href='https://www.goodreads.com/user/show/171326987-anh-anh'>My Goodreads</a> (I love reading!!)
 - <a href='https://youtu.be/V8MtJoL8EdA'>Our pre-wedding video, which I edited myself</a> (lots of grinding on color grading and music for just a 30-second video)
 
 <div style="clear: both;"></div>
