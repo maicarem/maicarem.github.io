@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fleet Planner · What-if route planning</title>
+  <meta name="description" content="Plan delivery routes with time windows and see, with checked solver results, what changes when your fleet or orders change.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23123b30'/%3E%3Cpath d='M8 22 L14 12 L19 18 L24 9' stroke='%2393e0bf' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Fleet Planner home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M8 22 L14 12 L19 18 L24 9"/></svg>
+      <span>Fleet Planner</span>
+    </a>
+    <nav class="topbar-links" aria-label="Links">
+      <span class="api-pill" id="api-pill" data-state="checking" role="status" aria-live="polite">
+        <i aria-hidden="true"></i><span id="api-pill-text">Checking solver…</span>
+      </span>
+      <a id="docs-link" href="#" target="_blank" rel="noopener" hidden>API docs</a>
+      <a href="https://maicarem.github.io/">About me</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section class="intro">
+      <h1>What happens to my delivery plan if…?</h1>
+      <p>Pick a delivery problem, change one thing, and compare two routing plans that the solver found and an independent checker verified.</p>
+    </section>
+
+    <aside class="controls" aria-label="Planner controls">
+      <section class="card step" aria-labelledby="step-data">
+        <header><span class="step-no">1</span><h2 id="step-data">Delivery data</h2></header>
+        <div class="segmented" role="radiogroup" aria-label="Example data" id="sample-picker"></div>
+        <div class="row-actions">
+          <label class="btn btn-quiet file-btn">
+            <input type="file" id="upload" accept="application/json,.json">
+            Upload JSON
+          </label>
+          <a class="btn btn-quiet" id="starter-link" href="data/routing-starter.json" download="routing-starter.json">Download template</a>
+        </div>
+        <p class="data-summary" id="data-summary"></p>
+        <details class="help">
+          <summary>How to prepare your data</summary>
+          <ol>
+            <li>List each customer with a unique ID, demand, service minutes and a delivery window.</li>
+            <li>List each vehicle with a unique ID, capacity, and costs in cents.</li>
+            <li>Add square travel-time and distance matrices: depot first, then customers in list order. Diagonals are zero.</li>
+            <li>Set the shift length in minutes. Times are minutes from shift start.</li>
+          </ol>
+        </details>
+      </section>
+
+      <section class="card step" aria-labelledby="step-change">
+        <header><span class="step-no">2</span><h2 id="step-change">Change one thing</h2></header>
+        <div class="tabs" role="tablist" aria-label="Ways to describe a change">
+          <button role="tab" id="tab-quick" aria-controls="panel-quick" aria-selected="true">Quick</button>
+          <button role="tab" id="tab-custom" aria-controls="panel-custom" aria-selected="false" tabindex="-1">Custom</button>
+          <button role="tab" id="tab-ask" aria-controls="panel-ask" aria-selected="false" tabindex="-1">Ask</button>
+        </div>
+
+        <div role="tabpanel" id="panel-quick" aria-labelledby="tab-quick">
+          <div class="chips" id="preset-chips"></div>
+          <p class="hint" id="preset-hint"></p>
+        </div>
+
+        <form role="tabpanel" id="panel-custom" aria-labelledby="tab-custom" hidden>
+          <label class="field">
+            <span>Change</span>
+            <select id="change-type">
+              <option value="set_vehicle_availability">Vehicle availability</option>
+              <option value="set_max_vehicles">Fleet size limit</option>
+              <option value="scale_customer_demands">Customer demand</option>
+              <option value="set_vehicle_capacity">Vehicle capacity</option>
+              <option value="set_customer_time_window">Delivery window</option>
+            </select>
+          </label>
+          <div id="change-fields" class="field-grid"></div>
+          <button type="submit" class="btn btn-primary" id="custom-run">Compare</button>
+          <p class="hint" id="custom-hint"></p>
+        </form>
+
+        <form role="tabpanel" id="panel-ask" aria-labelledby="tab-ask" hidden>
+          <label class="field">
+            <span>Describe one change in plain words</span>
+            <textarea id="ask-text" rows="3" maxlength="2000" placeholder="What if V2 is unavailable?"></textarea>
+          </label>
+          <div class="chips small" id="ask-examples"></div>
+          <button type="submit" class="btn btn-primary" id="ask-run">Run what-if</button>
+          <p class="hint" id="ask-hint"></p>
+        </form>
+      </section>
+
+      <section class="card how" aria-labelledby="how-title">
+        <h2 id="how-title">How it works</h2>
+        <ol>
+          <li><strong>Typed changes only.</strong> Every what-if becomes one of five allowed operations. Nothing runs free-form code.</li>
+          <li><strong>Solve twice.</strong> OR-Tools solves the original and the changed problem with the same settings.</li>
+          <li><strong>Check independently.</strong> A separate checker re-verifies windows, capacity, shift and fleet rules before any cost is shown.</li>
+        </ol>
+        <p class="fine">“Feasible” means a checked plan, not a proven best plan.</p>
+      </section>
+    </aside>
+
+    <section class="results" aria-labelledby="results-title" aria-busy="false" id="results">
+      <h2 id="results-title" class="visually-hidden">Results</h2>
+      <div class="summary" id="summary" role="status" aria-live="polite"></div>
+
+      <div class="kpis" id="kpis"></div>
+
+      <article class="card map-card">
+        <header class="card-head">
+          <div>
+            <h3>Route map</h3>
+            <p class="fine">Schematic laid out from the distance matrix. The diamond is the depot.</p>
+          </div>
+          <div class="segmented compact" role="radiogroup" aria-label="Plan shown on the map" id="view-picker">
+            <button role="radio" data-view="baseline" aria-checked="true">Original</button>
+            <button role="radio" data-view="scenario" aria-checked="false">What-if</button>
+            <button role="radio" data-view="both" aria-checked="false">Overlay</button>
+          </div>
+        </header>
+        <div class="map-wrap">
+          <svg id="map" role="img" aria-labelledby="map-desc" preserveAspectRatio="xMidYMid meet"></svg>
+          <p id="map-desc" class="visually-hidden">Map of the depot, customers and vehicle routes.</p>
+          <div class="tooltip" id="tooltip" hidden></div>
+        </div>
+        <div class="legend" id="legend"></div>
+      </article>
+
+      <article class="card">
+        <header class="card-head">
+          <div>
+            <h3>Schedule</h3>
+            <p class="fine">Each bar is a stop’s service time, in minutes from shift start. Hover a stop to see its delivery window.</p>
+          </div>
+        </header>
+        <div class="timeline" id="timeline"></div>
+      </article>
+
+      <details class="card raw">
+        <summary>Applied change and raw solver output</summary>
+        <pre id="raw"></pre>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built with Python, OR-Tools and FastAPI. Solver API hosted on Hugging Face Spaces. Example data is synthetic.</p>
+  </footer>
+</body>
+</html>

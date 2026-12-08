@@ -1,0 +1,1 @@
+{"customers":[{"id":"C1","demand":2,"service_minutes":3,"window":{"start":5,"end":10}}],"vehicles":[{"id":"V1","capacity":4,"fixed_cost":500,"cents_per_distance_unit":100,"available":true}],"travel_minutes":[[0,4],[4,0]],"distance":[[0,2],[2,0]],"shift_minutes":30,"max_vehicles":1}

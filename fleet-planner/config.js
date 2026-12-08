@@ -1,0 +1,1 @@
+window.FLEET_PLANNER_CONFIG={apiUrl:""};
